@@ -4,11 +4,11 @@ Content-Type: multipart/form-data; boundary=LabDHBoundary
 --LabDHBoundary
 Content-Disposition: form-data; name="title"
 
-Test Post2
+포스트 테스트
 --LabDHBoundary
 Content-Disposition: form-data; name="content"
 
-<h1>제목</h1><p>에디터 본문2입니다.</p>
+<h1>제목</h1><p>에디터 본문3입니다.</p>
 --LabDHBoundary
 Content-Disposition: form-data; name="type"
 
