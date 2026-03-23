@@ -1,0 +1,62 @@
+POST http://localhost:4000/post
+Content-Type: multipart/form-data; boundary=LabDHBoundary
+
+--LabDHBoundary
+Content-Disposition: form-data; name="title"
+
+Test Post2
+--LabDHBoundary
+Content-Disposition: form-data; name="content"
+
+<h1>제목</h1><p>에디터 본문2입니다.</p>
+--LabDHBoundary
+Content-Disposition: form-data; name="type"
+
+dev
+--LabDHBoundary
+Content-Disposition: form-data; name="tag"
+
+test
+--LabDHBoundary
+Content-Disposition: form-data; name="published"
+
+true
+--LabDHBoundary
+Content-Disposition: form-data; name="image"; filename="sample.jpg"
+Content-Type: image/jpeg
+
+< ./sample.jpg
+--LabDHBoundary--
+
+###
+GET http://localhost:4000/post
+Content-Type: application/json
+
+###
+DELETE http://localhost:4000/post/6
+
+###
+PATCH http://localhost:4000/post/7
+Content-Type: multipart/form-data; boundary=LabDHBoundary
+
+--LabDHBoundary
+Content-Disposition: form-data; name="title"
+
+Test Post2
+--LabDHBoundary
+Content-Disposition: form-data; name="content"
+
+<h1>제목</h1><p>에디터 수정1.</p>
+--LabDHBoundary
+Content-Disposition: form-data; name="type"
+
+dev
+--LabDHBoundary
+Content-Disposition: form-data; name="tag"
+
+test
+--LabDHBoundary
+Content-Disposition: form-data; name="published"
+
+true
+--LabDHBoundary--
