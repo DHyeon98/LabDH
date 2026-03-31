@@ -1,10 +1,28 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Pretendard Variable";
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/PretendardVariable.woff2") format("woff2-variations");
+}
+
+@theme {
+  /* 브랜드·UI 공통 색 (필요 시 여기만 수정) */
+  --color-primary: #417145;
+  --color-primary-light: #e8f5e9;
+  --color-font-gray: #4a5565;
+  --color-font-gray-dark: #364153;
+  --color-background: #f5f5f5;
+  --font-pretendard: "Pretendard Variable";
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  background-color: #f9fafb;
+  background-color: var(--color-background);
 }

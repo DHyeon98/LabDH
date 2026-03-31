@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HeaderIcon } from "../icons/header-icon";
+import { HeaderIcon } from "../icons/HeaderIcon";
 import Nav from "./Nav/Nav";
 
 export default function Header() {

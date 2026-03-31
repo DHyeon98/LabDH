@@ -1,13 +1,17 @@
-'use client';
-import { useState, useEffect } from 'react';
-import { Post } from '../../../apps/api/src/post/entities/post.entity';
-import Image from 'next/image';
-import Link from 'next/link';
-import { getPosts } from './api/post';
+"use client";
+import { useState, useEffect } from "react";
+import { Post } from "../../../apps/api/src/post/entities/post.entity";
+import { getPosts } from "./api/post";
+import Title from "../components/Title/Title";
+import SortButton from "../components/SortButton/SortButton";
+import DateIcon from "../components/icons/Date";
+import PopularIcon from "../components/icons/Popular";
+import Card from "../components/Card/Card";
+import TagButton from "../components/TagButton/TagButton";
+import { TAGS } from "./mocks/tags";
 
 export default function Home() {
   const [posts, setPosts] = useState<Post[]>([]);
-  const apiBaseUrl = 'http://localhost:4000';
 
   useEffect(() => {
     const fetchPosts = async () => {
@@ -22,13 +26,20 @@ export default function Home() {
   }
   return (
     <div>
-      <ul className='flex items-center justify-center gap-4'>
-        {posts.map(post => (
-          <li key={post.id} className='w-1/4 aspect-square'>
-            <Link className='block relative w-full h-full' href={`/posts/${post.id}`}>
-              <Image className='w-full h-full object-cover' fill src={`${apiBaseUrl}${post.imageUrl}`} alt={post.title} unoptimized />
-            </Link>
-          </li>
+      <Title
+        mainTitle="Welcome to LabDH"
+        subTitle="Exploring web development, design, and technology"
+      />
+      <div className="flex items-center justify-between mt-8">
+        <TagButton tags={TAGS} />
+        <div className="flex items-center gap-2">
+          <SortButton label="Date" icon={<DateIcon width={17} height={17} />} />
+          <SortButton label="Popularity" icon={<PopularIcon />} />
+        </div>
+      </div>
+      <ul className="grid grid-cols-3 items-start gap-4 mt-8">
+        {posts.map((post) => (
+          <Card key={post.id} post={post} />
         ))}
       </ul>
     </div>

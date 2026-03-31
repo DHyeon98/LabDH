@@ -1,10 +1,5 @@
 import type { ReactNode } from "react";
-import {
-  AboutIcon,
-  HomeIcon,
-  PostsIcon,
-  TagsIcon,
-} from "../components/icons/nav-icons";
+import { AboutIcon, HomeIcon, PostsIcon, TagsIcon } from "../components/icons/NavIcons";
 
 type NavItem = {
   label: string;

@@ -4,7 +4,7 @@ Content-Type: multipart/form-data; boundary=LabDHBoundary
 --LabDHBoundary
 Content-Disposition: form-data; name="title"
 
-포스트 테스트
+포스트 테스트 포스트 테스트 포스트 테스트 포스트 테스트
 --LabDHBoundary
 Content-Disposition: form-data; name="content"
 
@@ -16,7 +16,7 @@ dev
 --LabDHBoundary
 Content-Disposition: form-data; name="tag"
 
-test
+nest
 --LabDHBoundary
 Content-Disposition: form-data; name="published"
 
