@@ -29,6 +29,10 @@ body {
   background-color: var(--color-background);
 }
 
+button {
+  cursor: pointer;
+}
+
 #content h1 {
   font-size: 30px;
   font-weight: 700;

@@ -75,6 +75,11 @@ export class PostController {
     return this.postService.findAll();
   }
 
+  @Get('tags')
+  findTags() {
+    return this.postService.findTags();
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.postService.findOne(+id);

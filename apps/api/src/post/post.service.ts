@@ -127,4 +127,19 @@ export class PostService {
     await removeUploadedImage(post.imageUrl);
     return { message: 'Post deleted successfully' };
   }
+
+  async findTags() {
+    const rows = await this.postRepository.find({ select: ['tag'] });
+
+    const tagCounts = rows.reduce<Record<string, number>>((acc, row) => {
+      console.log(row.tag, acc);
+      acc[row.tag] = (acc[row.tag] ?? 0) + 1;
+      return acc;
+    }, {});
+
+    return Object.entries(tagCounts).map(([tag, count]) => ({
+      name: tag,
+      count,
+    }));
+  }
 }
