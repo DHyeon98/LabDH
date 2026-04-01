@@ -33,7 +33,11 @@ GET http://localhost:4000/post
 Content-Type: application/json
 
 ###
-DELETE http://localhost:4000/post/6
+GET http://localhost:4000/post/8
+Content-Type: application/json
+
+###
+DELETE http://localhost:4000/post/7
 
 ###
 PATCH http://localhost:4000/post/7

@@ -29,7 +29,10 @@ export class PostController {
       storage: diskStorage({
         destination: 'uploads',
         filename: (_req, file, cb) => {
-          cb(null, `${randomUUID()}${extname(file.originalname).toLowerCase()}`);
+          cb(
+            null,
+            `${randomUUID()}${extname(file.originalname).toLowerCase()}`,
+          );
         },
       }),
       fileFilter: (_req, file, cb) => {
@@ -40,7 +43,10 @@ export class PostController {
           'image/gif',
         ];
         if (!allowedMimeTypes.includes(file.mimetype)) {
-          cb(new BadRequestException('지원하지 않는 이미지 형식입니다.'), false);
+          cb(
+            new BadRequestException('지원하지 않는 이미지 형식입니다.'),
+            false,
+          );
           return;
         }
         cb(null, true);
@@ -54,9 +60,8 @@ export class PostController {
     @UploadedFile(
       new ParseFilePipeBuilder()
         .addMaxSizeValidator({ maxSize: 5 * 1024 * 1024 }) // 파일 크기 제한
-        .build({ fileIsRequired: false }) // 검증 결과 반환
-    )
-    // image 파일 업로드
+        .build({ fileIsRequired: false }), // 검증 결과 반환
+    ) // image 파일 업로드
     image?: Express.Multer.File,
   ) {
     return this.postService.create(
@@ -81,7 +86,10 @@ export class PostController {
       storage: diskStorage({
         destination: 'uploads',
         filename: (_req, file, cb) => {
-          cb(null, `${randomUUID()}${extname(file.originalname).toLowerCase()}`);
+          cb(
+            null,
+            `${randomUUID()}${extname(file.originalname).toLowerCase()}`,
+          );
         },
       }),
       fileFilter: (_req, file, cb) => {
@@ -93,7 +101,10 @@ export class PostController {
           'image/gif',
         ];
         if (!allowedMimeTypes.includes(file.mimetype)) {
-          cb(new BadRequestException('지원하지 않는 이미지 형식입니다.'), false);
+          cb(
+            new BadRequestException('지원하지 않는 이미지 형식입니다.'),
+            false,
+          );
           return;
         }
         cb(null, true);
