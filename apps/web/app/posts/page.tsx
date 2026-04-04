@@ -1,20 +1,10 @@
-"use client";
 import Title from "../../components/Title/Title";
 import Card from "../../components/Card/Card";
-import { getPosts } from "../api/post";
-import { useState, useEffect } from "react";
+import { getPosts } from "../lib/post";
 import { Post } from "../../../api/src/post/entities/post.entity";
 
-export default function PostsPage() {
-  const [posts, setPosts] = useState<Post[]>([]);
-
-  useEffect(() => {
-    const fetchPosts = async () => {
-      const data = await getPosts();
-      setPosts(data);
-    };
-    fetchPosts();
-  }, []);
+export default async function PostsPage() {
+  const posts = (await getPosts()) as Post[];
 
   if (posts.length === 0) {
     return <div>Loading...</div>;

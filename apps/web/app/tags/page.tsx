@@ -1,19 +1,11 @@
-"use client";
 import Title from "../../components/Title/Title";
 import TagCard from "../../components/Tags/TagCard/TagCard";
-import { useEffect, useState } from "react";
 import type { Tag } from "../../types/tag";
-import { getTags } from "../api/post";
+import { getTags } from "../lib/post";
 
-export default function TagsPage() {
-  const [tags, setTags] = useState<Tag[]>([]);
-  useEffect(() => {
-    const fetchTags = async () => {
-      const data = await getTags();
-      setTags(data);
-    };
-    fetchTags();
-  }, []);
+export default async function TagsPage() {
+  const tags = (await getTags()) as Tag[];
+
   if (tags.length === 0) {
     return <div>Loading...</div>;
   }

@@ -1,7 +1,5 @@
-"use client";
-import { useState, useEffect } from "react";
 import { Post } from "../../../apps/api/src/post/entities/post.entity";
-import { getPosts } from "./api/post";
+import { getPosts, getTags } from "./lib/post";
 import Title from "../components/Title/Title";
 import SortButton from "../components/SortButton/SortButton";
 import DateIcon from "../components/icons/Date";
@@ -9,16 +7,8 @@ import PopularIcon from "../components/icons/Popular";
 import Card from "../components/Card/Card";
 import TagButton from "../components/TagButton/TagButton";
 
-export default function Home() {
-  const [posts, setPosts] = useState<Post[]>([]);
-
-  useEffect(() => {
-    const fetchPosts = async () => {
-      const data = await getPosts();
-      setPosts(data);
-    };
-    fetchPosts();
-  }, []);
+export default async function Home() {
+  const [posts, tags] = await Promise.all([getPosts() as Promise<Post[]>, getTags()]);
 
   if (posts.length === 0) {
     return <div>Loading...</div>;
@@ -30,7 +20,7 @@ export default function Home() {
         subTitle="Exploring web development, design, and technology"
       />
       <div className="flex items-center justify-between mt-8">
-        <TagButton />
+        <TagButton tags={tags} />
         <div className="flex items-center gap-2">
           <SortButton label="Date" icon={<DateIcon width={17} height={17} />} />
           <SortButton label="Popularity" icon={<PopularIcon />} />

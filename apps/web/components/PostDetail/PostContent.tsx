@@ -4,16 +4,16 @@ import DateIcon from "../icons/Date";
 import PopularIcon from "../icons/Popular";
 import Tag from "../Tag/Tag";
 import { Post } from "../../../api/src/post/entities/post.entity";
-import DOMPurify from "dompurify";
+import { sanitizePostHtml } from "../../utils/sanitizePostHtml";
+const API_BASE_URL = process.env.LOCAL_API_URL;
 
 export default function PostContent({ post }: { post: Post }) {
-  const apiBaseUrl = "http://localhost:4000";
   return (
     <div className="bg-white rounded-lg shadow-md overflow-hidden">
       <div className="aspect-2.5/1 overflow-hidden relative shrink-0">
         <Image
           className="object-cover"
-          src={`${apiBaseUrl}${post.imageUrl}`}
+          src={`${API_BASE_URL}${post.imageUrl}`}
           alt={post.title}
           fill
           unoptimized
@@ -37,7 +37,7 @@ export default function PostContent({ post }: { post: Post }) {
         <div
           id="content"
           className="mt-8"
-          dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.content) }}
+          dangerouslySetInnerHTML={{ __html: sanitizePostHtml(post.content) }}
         />
       </div>
     </div>

@@ -1,19 +1,6 @@
-"use client";
-import { getTags } from "../../app/api/post";
 import type { Tag } from "../../types/tag";
-import { useEffect, useState } from "react";
 
-export default function TagButton() {
-  const [tags, setTags] = useState<Tag[]>([]);
-
-  useEffect(() => {
-    const fetchTags = async () => {
-      const data = await getTags();
-      setTags(data);
-    };
-    fetchTags();
-  }, []);
-
+export default function TagButton({ tags }: { tags: Tag[] }) {
   if (tags.length === 0) {
     return <div>Loading...</div>;
   }
